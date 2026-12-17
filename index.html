@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can you spot real randomness?</title>
+  <meta name="description" content="Fake 20 coin flips and see if a human or a computer made them. Then compare real crit luck with the sneaky RNG games use.">
+  <meta property="og:title" content="Can you spot real randomness?">
+  <meta property="og:description" content="Try to fake 20 coin flips. Get caught. Then see why games lie to you about critical hits.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Can you spot real randomness?">
+  <meta name="twitter:description" content="Try to fake 20 coin flips. Get caught. Then see why games lie to you about critical hits.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171b22'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23ffd166'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%236cb6ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Real Random?</div>
+  <div class="top-btns">
+    <button id="reset-all" type="button">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Can you spot real randomness?</h1>
+    <p>Try to fake 20 coin flips. I'll guess if a human or a computer made them. Then see why games cheat at critical hits.</p>
+  </section>
+
+  <section class="card part">
+    <div class="card-top"><span>Part 1 · Fake 20 coin flips</span><span class="dim">click Heads or Tails · 20 flips</span></div>
+    <p class="lead">Pretend you're tossing a real coin. Don't think about it too hard, just click. After 8 flips I'll start guessing.</p>
+
+    <div class="guess" id="guess">
+      <span class="gicon" id="guess-icon">?</span>
+      <div class="gtext">
+        <b id="guess-title">Waiting for your flips</b>
+        <span id="guess-sub">Make 8 flips and the guessing starts.</span>
+      </div>
+    </div>
+
+    <div class="flips" id="flips" aria-label="Your 20 coin flips"></div>
+    <div class="live" id="live-stats">No flips yet. Try to sound random.</div>
+
+    <div class="coin-btns">
+      <button class="primary" id="heads-btn" type="button">Heads</button>
+      <button class="blue" id="tails-btn" type="button">Tails</button>
+      <button id="again-btn" type="button" hidden>Play again</button>
+    </div>
+
+    <div class="card reveal" id="reveal" hidden>
+      <div class="verdict" id="verdict"></div>
+      <p class="why" id="why"></p>
+      <ul class="facts" id="facts"></ul>
+      <p class="note" id="fact-note"></p>
+      <div class="real-demo">
+        <div class="real-head">
+          <span>Now here is a real random 20 from the computer</span>
+          <button id="real-flips-btn" type="button">New real flips</button>
+        </div>
+        <div class="flips small" id="real-flips" aria-label="A real random sequence of 20 flips"></div>
+        <p class="live" id="real-flips-info"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part2">
+    <div class="part-head">
+      <span class="num">2</span>
+      <h2>Crit test: real RNG vs game RNG</h2>
+    </div>
+    <p class="lead">Both cards give 20% critical hits on average. Hit Attack a few times, or Auto ×200 to skip straight to the drama.</p>
+
+    <div class="cols2">
+      <div class="card rng">
+        <div class="card-top"><span>True RNG</span><span class="tag">real dice</span></div>
+        <p class="desc">Every hit is one 20% roll. Your last 10 misses mean nothing to it.</p>
+        <div class="chance">
+          <span id="real-chance">Next hit: 20% crit</span>
+          <div class="chance-track"><div class="chance-fill real" id="real-chance-fill"></div></div>
+        </div>
+        <div class="btns">
+          <button class="primary" id="real-attack" type="button">Attack</button>
+          <button id="real-burst" type="button">Attack ×30</button>
+          <button id="real-auto" type="button">Auto ×200</button>
+        </div>
+        <div class="track" id="real-track" aria-hidden="true"></div>
+        <div class="rng-stats">
+          <div><span>Attacks</span><b id="real-attacks">0</b></div>
+          <div><span>Crits</span><b id="real-crits">0</b></div>
+          <div><span>Crit rate</span><b id="real-rate">–</b></div>
+          <div><span>Dry right now</span><b id="real-dry">0</b></div>
+          <div class="hot"><span>Longest dry streak</span><b id="real-maxdry">0</b></div>
+        </div>
+        <p class="msg" id="real-msg">Hit Attack a bunch of times.</p>
+      </div>
+
+      <div class="card rng">
+        <div class="card-top"><span>Game RNG</span><span class="tag game">what mobas use</span></div>
+        <p class="desc">Same 20% average, but your crit chance goes up every time you miss. After a crit it drops back down.</p>
+        <div class="chance">
+          <span id="game-chance">Next hit: 5.6% crit</span>
+          <div class="chance-track"><div class="chance-fill game" id="game-chance-fill"></div></div>
+        </div>
+        <div class="btns">
+          <button class="primary" id="game-attack" type="button">Attack</button>
+          <button id="game-burst" type="button">Attack ×30</button>
+          <button id="game-auto" type="button">Auto ×200</button>
+        </div>
+        <div class="track" id="game-track" aria-hidden="true"></div>
+        <div class="rng-stats">
+          <div><span>Attacks</span><b id="game-attacks">0</b></div>
+          <div><span>Crits</span><b id="game-crits">0</b></div>
+          <div><span>Crit rate</span><b id="game-rate">–</b></div>
+          <div><span>Dry right now</span><b id="game-dry">0</b></div>
+          <div class="hot"><span>Longest dry streak</span><b id="game-maxdry">0</b></div>
+        </div>
+        <p class="msg" id="game-msg">Hit Attack a bunch of times.</p>
+      </div>
+    </div>
+
+    <p class="note below">Yellow square = crit. In 200 true RNG hits, a dry streak of 20+ usually shows up at least once. Game RNG usually cuts you off around 10 to 12 misses in a row.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Built with plain HTML, CSS and JavaScript for the Hour of AI Explorables challenge.</span>
+  <span>No images. No libraries. Everything runs in your browser.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
